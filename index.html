@@ -525,7 +525,7 @@ footer{padding-block:20px 40px}
         </div>
         <label>Anything else we should know<textarea id="t-msg" name="msg" data-l="Notes"></textarea></label>
         <div class="err" id="t-err" role="alert"></div>
-        <button class="btn red" type="submit">Prepare team entry</button>
+        <button class="btn red" type="submit">Register team</button>
       </form>
       <div class="result glass" id="t-res" hidden>
         <h4>Your team entry is ready</h4>
@@ -568,7 +568,7 @@ footer{padding-block:20px 40px}
         <label class="req">Preferred position<select id="j-role" name="role" data-l="Preferred position" required><option value="">Choose</option><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option><option>Not sure yet</option></select></label>
         <label>Anything else you would like to tell us<textarea id="j-msg" name="msg" data-l="Notes"></textarea></label>
         <div class="err" id="j-err" role="alert"></div>
-        <button class="btn red" type="submit">Prepare my request</button>
+        <button class="btn red" type="submit"Send my request</button>
       </form>
       <div class="result glass" id="j-res" hidden>
         <h4>Your request is ready</h4>
@@ -610,7 +610,7 @@ footer{padding-block:20px 40px}
         <label>Amount or details<input id="s-amt" name="amt" data-l="Amount or details"></label>
         <label>Message<textarea id="s-msg" name="msg" data-l="Message"></textarea></label>
         <div class="err" id="s-err" role="alert"></div>
-        <button class="btn red" type="submit">Prepare my message</button>
+        <button class="btn red" type="submit">Send my message</button>
       </form>
       <div class="result glass" id="s-res" hidden>
         <h4>Your message is ready</h4>
@@ -652,7 +652,7 @@ footer{padding-block:20px 40px}
 <script>
 /* Edit the content below to update the page. */
 /* WhatsApp number that receives join and team requests: country code plus number, digits only, for example 919876543210. */
-var CONFIG={whatsapp:""};
+var CONFIG={endpoint:"https://script.google.com/macros/s/AKfycbwgZLZPB3VoCxTsRgdlg3I3aORkAHw4VV-XjVxzoNOIUcPu11A-37ywcmY7iGd0i9btwQ/exec",whatsapp:""};
 
 var ICON={
  Football:'<circle cx="24" cy="24" r="17"/><path d="M24 17l6 4.5-2.3 7h-7.4l-2.3-7zM24 17V8M30 21.5l8-3M27.7 28.5l5 7M20.3 28.5l-5 7M18 21.5l-8-3"/>',
@@ -1037,13 +1037,13 @@ function collect(form,title){
   });
   return out.join("\n");
 }
-function wireForm(formId,resId,errId,title,extra){
+/* backend: send each form to the Google Sheet script (CONFIG.endpoint) */ function fieldsOf(form){   var o={},seen={};   Array.prototype.forEach.call(form.elements,function(el){     if(!el.name||seen[el.name])return;     var k=el.dataset.l||el.name;     if(el.type==="checkbox"){seen[el.name]=1;var vals=Array.prototype.map.call(form.querySelectorAll('input[name="'+el.name+'"]:checked'),function(x){return x.value});if(vals.length)o[k]=vals.join(", ");return}     var v=(el.value||"").trim();if(v)o[k]=v;   });   return o; } function sendToTFSC(form,formId,title,msg,res){   if(!CONFIG.endpoint)return;   var h=res.querySelector("h4"),p=res.querySelector("p:not(.fb)"),fb=res.querySelector(".fb"),btn=form.querySelector('button[type="submit"]');   var kind={"#joinForm":"join","#teamForm":"team","#supForm":"support"}[formId]||"other";   h.textContent="Sending...";p.textContent="Please wait a moment.";btn.disabled=true;   fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:kind,title:title,fields:fieldsOf(form),message:msg})}).then(function(){     h.textContent="Thank you! We have received your details";p.textContent="TFSC will contact you soon. A copy of what you sent is below.";fb.textContent="";form.reset();btn.disabled=false;   },function(){     h.textContent="Could not send";p.textContent="Please check your internet and try again, or send these details on WhatsApp.";btn.disabled=false;   }); } function wireForm(formId,resId,errId,title,extra){
   var form=$(formId),res=$(resId),err=$(errId),msg="";
   form.addEventListener("submit",function(e){
     e.preventDefault();err.textContent="";
     if(!form.checkValidity()){form.reportValidity();return}
     if(extra){var m=extra(form);if(m){err.textContent=m;return}}
-    msg=collect(form,title);
+    msg=collect(form,title);sendToTFSC(form,formId,title,msg,res);
     res.querySelector("pre").textContent=msg;
     var wa=res.querySelector(".wa"),fb=res.querySelector(".fb");
     if(CONFIG.whatsapp){wa.hidden=false;wa.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);fb.textContent="If WhatsApp does not open, copy the details and send them to the phone number or email in the contact section."}
