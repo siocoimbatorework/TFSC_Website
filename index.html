@@ -325,7 +325,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke
 .trow>div:first-child{grid-column:1/-1}
 .trow h4{font-size:1.4rem}
 .trow small{display:block;color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
-.trow span.v{font-weight:700}
+.trow span.v{font-weight:700} .trow{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start} .trow .thead{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-bottom:14px;border-bottom:1px solid var(--edge)} .trow .tven{grid-column:1/-1} .trow .tcell span.v{display:block;margin-top:4px;line-height:1.45} .nxven{display:flex;gap:12px;align-items:flex-start;margin:2px 0 20px;padding:12px 16px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.07);max-width:560px} .nxven .pin{color:var(--gold);flex:none;margin-top:2px;display:flex} .nxven small{display:block;color:var(--muted);font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase} .nxven span.vt{display:block;font-weight:700;line-height:1.45;margin-top:2px}
 .st{padding:6px 14px;border-radius:99px;font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--edge);background:rgba(255,255,255,.1);white-space:nowrap;justify-self:start}
 .st.open{background:rgba(255,69,83,.22);border-color:rgba(255,120,130,.7)}
 .st.soon{background:rgba(255,198,46,.18);border-color:rgba(255,198,46,.6);color:var(--gold)}
@@ -861,14 +861,14 @@ $("#evGrid").innerHTML=upcoming.length?upcoming.map(function(a,i){
   el.innerHTML='<button type="button" class="poster" id="posterBtn" aria-label="Open the poster for '+a.t+'">'+inner+'</button>'+
    '<div class="nxinfo"><span class="live">Upcoming</span><h3>'+a.t+'</h3>'+
    '<div class="nxfacts"><span>'+f.full+'</span><span class="gold">'+when+'</span><span>'+a.s+'</span></div>'+
-   '<p>'+a.p+'</p>'+
+   nxMeta(a.p)+
    '<div class="row"><a class="btn red" href="#register-team">Register</a><a class="btn" href="#events">All events</a></div></div>';
   $("#posterBtn").addEventListener("click",function(){showLb(0,evPhotos);openDlg(lb)});
 })();
 $("#annList").innerHTML=ANN.map(function(a){return '<div class="item">'+dateBlock(a.d)+'<div><h4>'+a.t+'</h4><p>'+a.p+'</p></div></div>'}).join("");
 
 /* tournaments */
-$("#tourList").innerHTML=TOUR.map(function(t){return '<div class="trow glass lift"><div><h4>'+t.n+'</h4></div><div><small>Sport</small><span class="v">'+t.s+'</span></div><div><small>When and where</small><span class="v">'+t.d+' · '+t.v+'</span></div><span class="st '+t.c+'">'+t.st+'</span></div>'}).join("");
+.trow span.v{font-weight:700} .trow{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start} .trow .thead{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-bottom:14px;border-bottom:1px solid var(--edge)} .trow .tven{grid-column:1/-1} .trow .tcell span.v{display:block;margin-top:4px;line-height:1.45} .nxven{display:flex;gap:12px;align-items:flex-start;margin:2px 0 20px;padding:12px 16px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.07);max-width:560px} .nxven .pin{color:var(--gold);flex:none;margin-top:2px;display:flex} .nxven small{display:block;color:var(--muted);font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase} .nxven span.vt{display:block;font-weight:700;line-height:1.45;margin-top:2px}
 $("#t-tour").innerHTML=TOUR.map(function(t){return '<option>'+t.n+' ('+t.d+')</option>'}).join("");
 
 /* gallery */
