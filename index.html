@@ -1037,7 +1037,31 @@ function collect(form,title){
   });
   return out.join("\n");
 }
-/* backend: send each form to the Google Sheet script (CONFIG.endpoint) */ function fieldsOf(form){   var o={},seen={};   Array.prototype.forEach.call(form.elements,function(el){     if(!el.name||seen[el.name])return;     var k=el.dataset.l||el.name;     if(el.type==="checkbox"){seen[el.name]=1;var vals=Array.prototype.map.call(form.querySelectorAll('input[name="'+el.name+'"]:checked'),function(x){return x.value});if(vals.length)o[k]=vals.join(", ");return}     var v=(el.value||"").trim();if(v)o[k]=v;   });   return o; } function sendToTFSC(form,formId,title,msg,res){   if(!CONFIG.endpoint)return;   var h=res.querySelector("h4"),p=res.querySelector("p:not(.fb)"),fb=res.querySelector(".fb"),btn=form.querySelector('button[type="submit"]');   var kind={"#joinForm":"join","#teamForm":"team","#supForm":"support"}[formId]||"other";   h.textContent="Sending...";p.textContent="Please wait a moment.";btn.disabled=true;   fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:kind,title:title,fields:fieldsOf(form),message:msg})}).then(function(){     h.textContent="Thank you! We have received your details";p.textContent="TFSC will contact you soon. A copy of what you sent is below.";fb.textContent="";form.reset();btn.disabled=false;   },function(){     h.textContent="Could not send";p.textContent="Please check your internet and try again, or send these details on WhatsApp.";btn.disabled=false;   }); } function wireForm(formId,resId,errId,title,extra){
+
+/* backend: send each form to the Google Sheet script (CONFIG.endpoint) */
+function fieldsOf(form){
+  var o={},seen={};
+  Array.prototype.forEach.call(form.elements,function(el){
+    if(!el.name||seen[el.name])return;
+    var k=el.dataset.l||el.name;
+    if(el.type==="checkbox"){seen[el.name]=1;var vals=Array.prototype.map.call(form.querySelectorAll('input[name="'+el.name+'"]:checked'),function(x){return x.value});if(vals.length)o[k]=vals.join(", ");return}
+    var v=(el.value||"").trim();if(v)o[k]=v;
+  });
+  return o;
+}
+function sendToTFSC(form,formId,title,msg,res){
+  if(!CONFIG.endpoint)return;
+  var h=res.querySelector("h4"),p=res.querySelector("p:not(.fb)"),fb=res.querySelector(".fb"),btn=form.querySelector('button[type="submit"]');
+  var kind={"#joinForm":"join","#teamForm":"team","#supForm":"support"}[formId]||"other";
+  h.textContent="Sending...";p.textContent="Please wait a moment.";btn.disabled=true;
+  fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:kind,title:title,fields:fieldsOf(form),message:msg})}).then(function(){
+    h.textContent="Thank you! We have received your details";p.textContent="TFSC will contact you soon. A copy of what you sent is below.";fb.textContent="";form.reset();btn.disabled=false;
+  },function(){
+    h.textContent="Could not send";p.textContent="Please check your internet and try again, or send these details on WhatsApp.";btn.disabled=false;
+  });
+}
+function wireForm(formId,resId,errId,title,extra){
+  
   var form=$(formId),res=$(resId),err=$(errId),msg="";
   form.addEventListener("submit",function(e){
     e.preventDefault();err.textContent="";
