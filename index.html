@@ -802,7 +802,7 @@ function avatar(p,tag){
    (tag?'<span class="avtag"><img src="images/logo.png" alt="" width="14" height="16">'+tag+'</span>':'')+'</div>';
 }
 $("#leaderList").innerHTML=LEADERS.map(function(p){return '<div class="person glass lift">'+avatar(p)+'<h4>'+p.n+'</h4><span class="role">'+p.r+'</span></div>'}).join("");
-var coachKeys=Object.keys(COACHES),coachTabs=$("#coachTabs");
+var coachKeys=Object.keys(COACHES).filter(function(k){return k!=="expert"}),coachTabs=$("#coachTabs");
 function showCoaches(key){
   coachTabs.querySelectorAll(".chip").forEach(function(c){var on=c.dataset.k===key;c.setAttribute("aria-selected",on?"true":"false");c.tabIndex=on?0:-1});
   var g=COACHES[key];$("#coachLead").textContent=g.lead;
