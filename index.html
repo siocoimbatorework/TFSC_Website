@@ -365,7 +365,7 @@ pre.msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px;border
 .crow small{display:block;color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
 .crow .val{font-weight:800;overflow-wrap:anywhere;user-select:all}
 .copy{border:1px solid var(--edge);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:7px 16px;font:inherit;font-weight:800;font-size:.82rem;cursor:pointer}
-.copy:hover{background:rgba(255,255,255,.2)}
+.copy:hover{background:rgba(255,255,255,.2)} .crow .acts{display:flex;gap:8px;align-items:center} .crow a.copy{text-decoration:none;display:inline-block;background:linear-gradient(180deg,var(--red-hot),var(--red));border-color:rgba(255,255,255,.35)} .crow .val a{color:inherit;text-decoration:none}
 
 /* dialogs */
 dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:min(900px,calc(100vw - 24px));width:100%;overflow:visible}
@@ -761,9 +761,9 @@ var MAJORS=[
 ];
   
 var CONTACT=[
- {k:"Phone / WhatsApp",v:"+91 93615 06486",u:"https://wa.me/919361506486"},
- {k:"Email",v:"tfscsportscbe@gmail.com"},
- {k:"Instagram",v:"@track_force_sports_club",u:"https://www.instagram.com/track_force_sports_club/"}
+ {k:"Phone / WhatsApp",v:"+91 93615 06486",u:"https://wa.me/919361506486",l:"WhatsApp"},
+ {k:"Email",v:"tfscsportscbe@gmail.com",u:"mailto:tfscsportscbe@gmail.com",l:"Email"},
+ {k:"Instagram",v:"@track_force_sports_club",u:"https://www.instagram.com/track_force_sports_club/",l:"Open"}
 ];
   
 /* Add photos by setting src, for example src:"photos/match1.jpg". */
@@ -1024,9 +1024,11 @@ function contactRows(target){
   CONTACT.forEach(function(c){
     var r=document.createElement("div");r.className="crow glass";
     r.innerHTML='<div><small>'+c.k+'</small><span class="val">'+c.v+'</span></div>';
+        var acts=document.createElement("div");acts.className="acts";
+    if(c.u){var o=document.createElement("a");o.className="copy";o.href=c.u;o.target="_blank";o.rel="noopener noreferrer";o.textContent=c.l||"Open";acts.appendChild(o)}
     var b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
     b.addEventListener("click",function(){copyText(c.v,b,"Copy")});
-    r.appendChild(b);target.appendChild(r);
+    acts.appendChild(b);r.appendChild(acts);target.appendChild(r);
   });
 }
 function copyText(text,btn,label){
