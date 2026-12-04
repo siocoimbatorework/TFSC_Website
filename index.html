@@ -509,7 +509,7 @@ footer{padding-block:20px 40px}
   <div class="two">
     <div class="tour" id="tourList"></div>
     <div class="panel glass">
-      <h3>Register your team</h3>
+      <h3 id="register-team" style="scroll-margin-top:110px">Register your team</h3>
       <form class="form" id="teamForm" novalidate>
         <label class="req">Team name<input id="t-team" name="team" data-l="Team name" required autocomplete="organization"></label>
         <label class="req">Tournament<select id="t-tour" name="tour" data-l="Tournament" required></select></label>
@@ -851,7 +851,7 @@ $("#evGrid").innerHTML=upcoming.length?upcoming.map(function(a,i){
    '<div class="nxinfo"><span class="live">Upcoming</span><h3>'+a.t+'</h3>'+
    '<div class="nxfacts"><span>'+f.full+'</span><span class="gold">'+when+'</span><span>'+a.s+'</span></div>'+
    '<p>'+a.p+'</p>'+
-   '<div class="row"><a class="btn red" href="#join-tfsc">Join TFSC</a><a class="btn" href="#events">All events</a></div></div>';
+   '<div class="row"><a class="btn red" href="#register-team">Register</a><a class="btn" href="#events">All events</a></div></div>';
   $("#posterBtn").addEventListener("click",function(){showLb(0,evPhotos);openDlg(lb)});
 })();
 $("#annList").innerHTML=ANN.map(function(a){return '<div class="item">'+dateBlock(a.d)+'<div><h4>'+a.t+'</h4><p>'+a.p+'</p></div></div>'}).join("");
